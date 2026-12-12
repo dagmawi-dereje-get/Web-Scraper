@@ -1,0 +1,31 @@
+# Demo config for the public practice site https://quotes.toscrape.com
+# (a sandbox built for scraping practice; any username/password works there).
+# Run:  python generic_scraper.py run config.example.yaml
+
+name: quotes-demo
+start_url: https://quotes.toscrape.com/login
+output: quotes.xlsx            # .xlsx or .csv
+headless: false                # true = hide the browser
+keep_session: true             # remember the login in ./browser_profile/<name>
+open_when_done: false
+
+login:                         # delete this whole block if the site needs no login
+  username_selector: "#username"
+  password_selector: "#password"
+  submit_selector: "input[type=submit]"
+  username_env: SITE_USERNAME  # names of variables in your .env (not the values!)
+  password_env: SITE_PASSWORD
+  success_selector: "a[href='/logout']"   # visible only when logged in
+  manual_step_timeout: 300     # seconds you have to solve 2FA/CAPTCHA by hand
+
+steps:                         # optional clicks/navigation after login
+  - goto: "https://quotes.toscrape.com/"
+
+list:
+  item_selector: "div.quote"   # ONE repeated row/card
+  next_selector: "li.next > a" # pagination button (remove if none)
+  max_pages: 3
+  fields:                      # column name -> where to read it (relative to one item)
+    Quote:  {selector: "span.text"}
+    Author: {selector: "small.author"}
+    Tags:   {selector: "a.tag", all: true, join: ", "}

@@ -1,0 +1,38 @@
+# TEMPLATE for sites where you click a button on each row and a side panel updates
+# (e.g. "View details"). Replace every placeholder selector with your own
+# (use:  python generic_scraper.py suggest snippet.html  to get suggestions).
+
+name: my-site
+start_url: https://example.com/
+output: results.xlsx
+headless: false
+
+login:
+  open_button: "a:has-text('Login')"       # optional: opens the login form
+  username_selector: "#email"
+  password_selector: "input[type='password']"
+  submit_selector: "button[type='submit']"
+  success_selector: "text='My dashboard'"  # something only visible when logged in
+
+steps:
+  - click: "text='Reports'"                # sidebar item to open
+  - wait_for: "button.view-details"
+
+# Popups that block clicks (cookie banners, promo modals):
+popup_close_selectors:
+  - "#cookie-accept"
+click_through_css: "[class*='modal-backdrop']"   # makes a dark backdrop click-through
+
+list:
+  item_selector: "div.row"
+  infinite_scroll: true                    # keep scrolling until nothing new loads
+  fields:
+    Name: {selector: "", line: 0}          # empty selector = the whole row; first text line
+
+detail:
+  click_selector: "button.view-details"    # button INSIDE each row
+  panel_selector: "div.details-table"      # the panel that updates after the click
+  timeout: 6
+  fields:                                  # CSS nth-child / nth pick specific cells
+    High_1: {selector: ".cell", nth: 1, type: number}
+    Low_1:  {selector: ".cell", nth: 2, type: number}

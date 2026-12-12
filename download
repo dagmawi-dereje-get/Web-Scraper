@@ -1,0 +1,20 @@
+# Secrets and saved logins: NEVER commit
+.env
+browser_profile/
+
+# Output / debug
+*.xlsx
+*.csv
+screenshots/
+logs/
+
+# Your own site configs (may contain private URLs). Share only sanitized examples.
+configs/private/
+my-*.yaml
+
+# Python / editor junk
+venv/
+__pycache__/
+*.pyc
+.vscode/
+.idea/
